@@ -27,10 +27,12 @@ runs:
       run: chmod +x gradlew
 
     - name: Select Xcode Version
+      if: runner.os == 'macOS'
       uses: mobiledevops/xcode-select-version-action@v1
       with:
         xcode-select-version: 16.4.0
 
     - name: show Xcode version
+      if: runner.os == 'macOS'
       shell: bash
       run: xcodebuild -version
