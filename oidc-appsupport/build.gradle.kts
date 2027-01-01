@@ -33,8 +33,7 @@ kotlin {
             dependencies {
                 api(projects.oidcCore)
                 api(projects.oidcTokenstore)
-
-                implementation(projects.oidcPreferences)
+                api(projects.oidcPreferences)
             }
         }
 
