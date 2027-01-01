@@ -2,10 +2,11 @@
 
 ## Supported Versions
 
-| Version | Supported          |
-|---------|--------------------|
-| < 0.18  | :x:                |
-| 0.18.x  | :heavy_check_mark: |
+| Version  | Supported          |
+|----------|--------------------|
+| < 0.18.x | :x:                |
+| 0.18.x   | :heavy_check_mark: |
+| 0.19.x   | :heavy_check_mark: |
 
 ## Reporting a Vulnerability
 If you found a security vulnerability that you think should not end up in a public issue report,
