@@ -16,7 +16,7 @@ runs:
         path: '*/build/test-results/*jvm*/TEST-*.xml'    # Path to test results
     - name: Upload iOS test results
       uses: actions/upload-artifact@v7  # upload test results
-      if: success() || failure()        # run this step even if previous step failed
+      if: runner.os == 'macOS' && (success() || failure())
       with:
         name: test-results-ios
         path: '*/build/test-results/*ios*/TEST-*.xml'    # Path to test results

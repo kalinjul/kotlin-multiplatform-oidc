@@ -7,7 +7,7 @@ runs:
     - uses: ./.github/workflows/actions/prepare
     - name: Build library
       shell: bash
-      run: ./gradlew assembleRelease
+      run: ./gradlew assembleRelease compileKotlinIosArm64 compileKotlinIosSimulatorArm64
     - name: Build sample apps
       shell: bash
       run: ./gradlew -p sample-app assembleRelease wasmJsJar
