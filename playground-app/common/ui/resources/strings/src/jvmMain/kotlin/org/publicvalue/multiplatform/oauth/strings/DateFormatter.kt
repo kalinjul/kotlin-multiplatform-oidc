@@ -4,6 +4,7 @@ import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toJavaLocalDate
 import kotlinx.datetime.toJavaLocalDateTime
 import kotlinx.datetime.toJavaLocalTime
@@ -27,7 +28,7 @@ import java.time.LocalDateTime as JavaLocalDateTime
 @OptIn(ExperimentalTime::class)
 actual class DateFormatter(
     private val locale: Locale = Locale.getDefault(),
-    internal val timeZone: TimeZone = TimeZone.currentSystemDefault(),
+    internal val timeZone: TimeZone = TimeZoneContext.System.currentTimeZone(),
 ) {
     private val shortDateFormatter: DateTimeFormatter by lazy {
         DateTimeFormatter
