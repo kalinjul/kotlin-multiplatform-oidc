@@ -14,13 +14,8 @@ import kotlin.experimental.ExperimentalObjCRefinement
 @Suppress("unused")
 class IosCodeAuthFlowFactory(
     private val ephemeralBrowserSession: Boolean = false,
-    /** factory used to create preferences to save session information during login process. **/
-    private val preferencesFactory: PreferencesFactory = PreferencesFactory()
-): CodeAuthFlowFactory {
-    private val preferences = runBlocking { preferencesFactory.getOrCreate(PREFERENCES_FILENAME) }
-
-    // constructor for swift-only library
-    constructor(ephemeralBrowserSession: Boolean) : this(ephemeralBrowserSession, preferencesFactory = PreferencesFactory())
+) : CodeAuthFlowFactory {
+    private val preferences = runBlocking { PreferencesFactory().getOrCreate(PREFERENCES_FILENAME) }
 
     override fun createAuthFlow(client: OpenIdConnectClient): PlatformCodeAuthFlow {
         return PlatformCodeAuthFlow(

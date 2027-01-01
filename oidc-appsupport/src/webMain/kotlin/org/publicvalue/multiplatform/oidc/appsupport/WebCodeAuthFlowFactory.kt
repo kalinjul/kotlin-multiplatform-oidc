@@ -13,9 +13,9 @@ class WebCodeAuthFlowFactory(
     private val windowTarget: String = "",
     private val windowFeatures: String = "width=1000,height=800,resizable=yes,scrollbars=yes",
     private val redirectOrigin: String = window.location.origin,
-    /** factory used to create preferences to save session information during login process. **/
-    private val preferencesFactory: PreferencesFactory = PreferencesFactory()
 ) : CodeAuthFlowFactory {
+    private val preferencesFactory = PreferencesFactory()
+
     override fun createAuthFlow(client: OpenIdConnectClient): PlatformCodeAuthFlow {
         val preferences = preferencesFactory.create()
         val webFlow = createWebFlow(preferences)
